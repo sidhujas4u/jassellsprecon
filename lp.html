@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jas Sidhu Preconstruction Team</title>
+<meta name="description" content="Pre-construction pricing, floor plans and incentives across Ontario.">
+<link rel="stylesheet" href="styles.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html"><span class="js-logo"><span class="js-monogram">JS</span><span class="js-sub">Jas Sidhu Real Estate</span></span><img class="brand-photo" src="images/jas-sidhu.jpg" alt="Jas Sidhu"><span class="brand-text"><span class="brand-name">JAS SIDHU</span><span class="brand-tagline">PRECONSTRUCTION TEAM</span></span></a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="projects.html">Projects</a>
+      <span class="header-social"><a href="https://www.facebook.com/precondealsfrombuilder" target="_blank" rel="noopener" aria-label="Facebook">f</a><a href="https://www.instagram.com/builderspropertyhub/" target="_blank" rel="noopener" aria-label="Instagram">◎</a><a href="https://www.tiktok.com/@builderspropertyhub" target="_blank" rel="noopener" aria-label="TikTok">♪</a></span><a class="nav-call" href="tel:+14164755056">416-475-5056</a>
+    </nav>
+  </div>
+</header>
+<main id="lp-main">
+  <p style="text-align:center;padding:3rem 1rem">Loading…</p>
+</main>
+<footer class="site-footer">
+  <p class="footer-brand footer-brand-center"><img class="footer-logo" src="images/jas-sidhu.jpg" alt="Jas Sidhu Preconstruction Team logo"><span class="brand-text"><span class="brand-name">JAS SIDHU</span><span class="brand-tagline">Jas Sidhu Real Estate — Preconstruction Team</span></span></p>
+  <p class="copyright">&copy; 2026 Jas Sidhu Preconstruction Team. All rights reserved. &middot; <a href="privacy.html">Privacy Policy</a></p>
+</footer>
+<div class="social-float" aria-label="Social links">
+<a href="https://www.facebook.com/precondealsfrombuilder" target="_blank" rel="noopener" aria-label="Facebook">f</a>
+<a href="https://www.instagram.com/builderspropertyhub/" target="_blank" rel="noopener" aria-label="Instagram">◎</a>
+<a href="https://www.tiktok.com/@builderspropertyhub" target="_blank" rel="noopener" aria-label="TikTok">&#9834;</a>
+</div>
+<a class="wa-float" href="https://wa.me/14164755056" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+</a>
+<script src="app.js"></script>
+<script>
+(function () {
+  var main = document.getElementById("lp-main");
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
+    });
+  }
+  var slug = new URLSearchParams(window.location.search).get("id");
+  fetch("landing-pages.json").then(function (r) { return r.json(); }).then(async function (data) {
+    var pages = (data && data.landingPages) || [];
+    var lp = pages.filter(function (p) { return p.slug === slug; })[0];
+    if (!lp || lp.active === false) {
+      main.innerHTML = '<p style="text-align:center;padding:3rem 1rem">This page is not available. ' +
+        '<a href="projects.html">Browse projects</a> or call <a href="tel:+14164755056">416-475-5056</a>.</p>';
+      return;
+    }
+    var proj=null;
+    try{var pd=await (await fetch("projects.json")).json();var plist=Array.isArray(pd)?pd:(pd.projects||[]);proj=plist.filter(function(x){return x.slug===lp.projectSlug;})[0]||null;}catch(e){}
+    var unlockedLp=false;try{unlockedLp=!!localStorage.getItem("jsp_lead");}catch(e){}
+    var reveal = lp.revealName || (proj && proj.landingRevealName) || unlockedLp;
+    var headline = lp.headline, sub = lp.subheadline||"", hero = lp.heroImage, price = lp.price, city = lp.city;
+    if(proj){ hero = hero || proj.cover; if(lp.showPrice!==false && proj.landingShowPrice!==false) price = price || (proj.priceFrom?("From $"+proj.priceFrom.toLocaleString("en-CA")):(proj.priceText||"")); else price="";
+      if(lp.showCity!==false && proj.landingShowCity!==false) city = city || proj.city; else city="";
+      if(!reveal){ headline = proj.landingHeadline || (proj.type+" in "+proj.city); sub="Register to reveal the builder, project name, floor plans and full pricing."; }
+      else if(!headline){ headline = proj.name+" — "+proj.city; } }
+    document.title = headline + " — Jas Sidhu Preconstruction Team";
+    var bullets = (lp.bullets || []).map(function (b) { return "<li>" + esc(b) + "</li>"; }).join("");
+    main.innerHTML =
+      '<section class="lp-hero">' +
+        (hero ? '<img class="' + (reveal?'':'cover-blur') + '" src="' + esc(hero) + '" alt="">' : "") +
+        '<div class="lp-hero-text"><h1>' + esc(headline) + "</h1>" +
+        (sub ? "<p>" + esc(sub) + "</p>" : "") +
+        (lp.city ? "<p>" + esc(city) + "</p>" : "") +
+        (lp.price ? '<p class="lp-price">' + esc(price) + "</p>" : "") +
+        "</div></section>" +
+      (bullets ? '<ul class="lp-bullets">' + bullets + "</ul>" : "") +
+      '<div class="lp-cta">' +
+        '<a class="btn btn-gold" href="#lp-form">' + esc(lp.ctaText || "Get Pricing & Floor Plans") + "</a>" +
+        '<a class="btn btn-whatsapp" href="https://wa.me/14164755056" target="_blank" rel="noopener">Chat on WhatsApp</a>' +
+        '<a class="btn btn-outline" href="tel:+14164755056">Call 416-475-5056</a>' +
+      "</div>" +
+      '<div class="lp-form-wrap" id="lp-form"><h2>' + esc(lp.ctaText || "Get Pricing & Floor Plans") + "</h2>" +
+      '<div class="jsp-lead-form"></div></div>';
+    // app.js already wired .jsp-lead-form boxes present at load; wire this one now.
+    if (window.JSP_wireLeadForm) window.JSP_wireLeadForm(main.querySelector(".jsp-lead-form"), function(){ location.reload(); });
+  }).catch(function () {
+    main.innerHTML = '<p style="text-align:center;padding:3rem 1rem">Could not load this page. Call <a href="tel:+14164755056">416-475-5056</a>.</p>';
+  });
+})();
+</script>
+<!-- TODO (deploy): paste THIS site's own Tawk.to embed script here (new property, same login). Do not reuse another brand's property ID. -->
+</body>
+</html>
