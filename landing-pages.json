@@ -1,0 +1,22 @@
+{
+  "landingPages": [
+    {
+      "slug": "example-hidden-townhouse",
+      "projectSlug": "cornerstone",
+      "revealName": false,
+      "showPrice": true,
+      "showCity": true,
+      "headline": "",
+      "subheadline": "",
+      "heroImage": "",
+      "price": "",
+      "city": "",
+      "bullets": [
+        "Register to reveal builder and project name",
+        "VIP pricing and floor plans after registration"
+      ],
+      "ctaText": "Get Pricing & Floor Plans",
+      "active": false
+    }
+  ]
+}
