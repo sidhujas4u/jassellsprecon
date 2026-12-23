@@ -349,3 +349,4 @@ button.type-card { border: 0; padding: 0; font: inherit; cursor: pointer; width:
 .area-carousel{display:flex;gap:.6rem;overflow-x:auto;padding:.6rem 0;scroll-snap-type:x mandatory}
 .area-chip{flex:0 0 auto;scroll-snap-align:start;border:1px solid var(--gold,#c9a227);border-radius:999px;padding:.45rem 1rem;background:#111;color:#fff}
 @media(max-width:760px){.about-grid{grid-template-columns:1fr}.js-sub{display:none}.brand-photo{width:42px;height:42px}}
+@media(max-width:680px){.social-float{left:auto;right:8px}}
