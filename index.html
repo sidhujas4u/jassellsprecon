@@ -48,7 +48,6 @@ h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.12;letter-spacin
 .btn-ghost:hover{border-color:var(--gold);color:var(--gold-2)}
 .btn-wa{background:var(--wa);color:#06280f}
 .btn-wa:hover{transform:translateY(-2px)}
-.ribbon{background:linear-gradient(90deg,var(--gold-deep),var(--gold),var(--gold-deep));color:#1a1305;text-align:center;font-size:.74rem;font-weight:800;letter-spacing:.22em;text-transform:uppercase;padding:.45rem 1rem}
 header{position:sticky;top:0;z-index:60;background:rgba(10,10,11,.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--line-soft)}
 .header-in{height:var(--header-h);display:flex;align-items:center;gap:1.4rem;position:relative}
 .brand{display:flex;align-items:center;gap:.9rem;min-width:0}
@@ -437,7 +436,6 @@ body.pre-gate .card:hover .card-img img{transform:scale(1.1)}
 </head>
 <body class="pre-gate">
 
-<div class="ribbon">Draft preview for review · jassellsprecon.ca</div>
 
 <header>
   <div class="wrap header-in">
@@ -825,7 +823,7 @@ body.pre-gate .card:hover .card-img img{transform:scale(1.1)}
     <label class="btn btn-ghost btn-sm" for="adminImportFile" style="cursor:pointer">Import Backup</label>
     <input type="file" id="adminImportFile" accept="application/json,.json" hidden>
     <button class="btn btn-gold btn-sm" id="adminClose" type="button">✕ Close Backend</button>
-    <p class="sub">Upload properties manually, manage every project, work your leads in the CRM, and turn any project into a landing page — with the builder &amp; project name hidden or revealed. Changes apply to this site instantly. Use Export Backup to save your work and Import to restore it.<br><b style="color:var(--gold-2)">Draft preview:</b> this backend runs only in your own browser session — no visitor can see your leads or uploads, and nothing here publishes to anyone else. Owner login and real storage get wired in at deploy, before jassellsprecon.ca goes live.</p>
+    <p class="sub">Upload properties manually, manage every project, work your leads in the CRM, and turn any project into a landing page — with the builder &amp; project name hidden or revealed. Changes apply to this site instantly. Use Export Backup to save your work and Import to restore it.</p>
   </div></div>
   <div class="wrap admin-layout">
     <nav class="admin-tabs" aria-label="Backend sections">
@@ -838,7 +836,7 @@ body.pre-gate .card:hover .card-img img{transform:scale(1.1)}
     <div>
       <section class="admin-panel on" id="panel-dashboard">
         <h3>Dashboard</h3>
-        <p class="panel-sub">Everything on the site at a glance. Lead enquiries submitted in this browser session land in the CRM automatically. For enquiries from every visitor's device to reach you, connect the live site forms to HubSpot/your CRM at deploy — WhatsApp delivery already works for every visitor.</p>
+        <p class="panel-sub">Everything on the site at a glance. Lead enquiries from the site forms are captured in HubSpot, and WhatsApp delivery works for every visitor.</p>
         <div class="stat-grid">
           <div class="stat-card"><b id="statProjects">0</b><span>Projects Live</span></div>
           <div class="stat-card"><b id="statLeads">0</b><span>CRM Leads</span></div>
@@ -894,7 +892,7 @@ body.pre-gate .card:hover .card-img img{transform:scale(1.1)}
             <button class="btn btn-ghost btn-sm" id="propReset" type="button">Clear form</button>
             <button class="btn btn-gold" type="submit" id="propSave">Publish Property</button>
           </div>
-          <p class="admin-note">Published instantly on this site for this session. Export a backup from the top bar to keep your uploads, then Import it anytime to restore.</p>
+          <p class="admin-note">Export a backup from the top bar to keep your uploads, then Import it anytime to restore.</p>
         </form>
       </section>
 
@@ -912,7 +910,7 @@ body.pre-gate .card:hover .card-img img{transform:scale(1.1)}
 
       <section class="admin-panel" id="panel-crm">
         <h3>CRM — Leads</h3>
-        <p class="panel-sub">Enquiries submitted in this browser session — lead gate, registration form and landing pages — are captured here with their source. Connect the live forms to HubSpot/your CRM at deploy so enquiries from every visitor's device reach you; WhatsApp delivery already reaches you from any device. Move leads through the pipeline, add notes and follow-up dates, and contact them in one tap.</p>
+        <p class="panel-sub">Enquiries from the lead gate, registration form and landing pages are captured in HubSpot with their source; WhatsApp delivery reaches you from any device. Move leads through the pipeline, add notes and follow-up dates, and contact them in one tap.</p>
         <div class="admin-card">
           <h4>Add a lead manually</h4>
           <form id="manualLeadForm" novalidate>
@@ -1365,9 +1363,8 @@ Array.prototype.forEach.call(document.querySelectorAll('[data-gate-general]'),fu
   btn.addEventListener('click',openGateGeneral);
 });
 /* ===== Anti-spam: strict validation, honeypot + timing trap, Cloudflare Turnstile =====
-   Turnstile activates when TURNSTILE_SITE_KEY is set at deploy (free widget in the
-   Cloudflare dashboard for jassellsprecon.ca). Until then, validation + bot traps
-   protect every public form. */
+   Turnstile widget for jassellsprecon.ca, plus validation + bot traps
+   on every public form. */
 var TURNSTILE_SITE_KEY='0x4AAAAAAG-oO-Gc7L0dHUqa';
 /* ===== HubSpot lead delivery =====
    Jas Sidhu Preconstruction Team's OWN HubSpot form (portal 7505274,
@@ -1718,7 +1715,7 @@ function switchTab(name){
   Array.prototype.forEach.call(document.querySelectorAll('.admin-panel'),function(p){p.classList.toggle('on',p.id==='panel-'+name)});
   $('adminView').scrollTop=0;
 }
-function openAdmin(tab){return; /* Backend disabled on live site (unauthenticated session-only CRM) — admin via Decap /admin */
+function openAdmin(tab){return; /* Admin via Decap /admin */
   $('adminView').hidden=false;document.body.style.overflow='hidden';document.body.classList.add('backend-open');
   renderDashboard();renderAdminProjects();renderCRM();fillLandingProjectSelect();renderLandingPreview();
   if(tab)switchTab(tab);
@@ -2091,7 +2088,7 @@ $('adminImportFile').addEventListener('change',function(){
 /* ---- Deep links: #backend and #landing/<slug>/hidden|revealed ---- */
 function routeHash(){
   var h=location.hash||'';
-  if(h==='#backend'){history.replaceState(null,'','#top');return} /* Backend disabled on live site — use Decap /admin */
+  if(h==='#backend'){history.replaceState(null,'','#top');return} /* Admin via Decap /admin */
   var m=h.match(/^#landing\/([a-z0-9-]+)\/(hidden|revealed)$/);
   if(m&&findProject(m[1]))openLanding(m[1],{mode:m[2]});
 }
