@@ -1369,33 +1369,26 @@ Array.prototype.forEach.call(document.querySelectorAll('[data-gate-general]'),fu
    Cloudflare dashboard for jassellsprecon.ca). Until then, validation + bot traps
    protect every public form. */
 var TURNSTILE_SITE_KEY='';
-/* ===== HubSpot lead delivery (deploy placeholder) =====
-   HS_FORM is intentionally empty until Jas creates this site's own HubSpot
-   form (portal 7505274) and pastes its form ID here. While empty, no lead is
-   lost: every form still unlocks and the success panel sends the full
-   registration to Jas on WhatsApp, with a call-us fallback (416-475-5056).
-   Do NOT reuse another brand's form ID. */
+/* ===== HubSpot lead delivery =====
+   Jas Sidhu Preconstruction Team's OWN HubSpot form (portal 7505274,
+   created 2026-12-23). Fields match the form: firstname, email,
+   mobilephone, city, interest, home_type, budget. */
 var HS_PORTAL='7505274';
-var HS_FORM="";
+var HS_FORM="923afcba-b1d4-4804-a4db-66cd0094eeb8";
 function submitToHubSpot(lead){
   if(!lead||/^Manual/.test(lead.source||''))return;
-  if(!HS_FORM){
-    ['gateSuccess','leadSuccess'].forEach(function(id){
-      var box=$(id);if(!box||box.dataset.callFallback)return;box.dataset.callFallback='1';
-      var p=box.querySelector('p');
-      if(p)p.innerHTML+=' Prefer to talk? Call <a href="tel:+14164755056" style="color:var(--gold-2);font-weight:800">416-475-5056</a>.';
-    });
-    return;
-  }
   var parts=String(lead.name||'').trim().split(/\s+/);
+  var budgetMap={'Under $500,000':'Under $500k','$500,000 \u2013 $700,000':'$500k-$700k','$700,000 \u2013 $900,000':'$700k-$900k','$900,000 \u2013 $1,100,000':'$900k-$1.2M','$1,100,000 \u2013 $1,500,000':'$1.2M+','$1,500,000+':'$1.2M+'};
   var fields=[
     {name:'firstname',value:parts[0]||''},
-    {name:'lastname',value:parts.slice(1).join(' ')},
     {name:'email',value:lead.email||''},
-    {name:'phone',value:lead.phone||''},
+    {name:'mobilephone',value:lead.phone||''},
     {name:'city',value:lead.city||''},
-    {name:'message',value:['Interest: '+(lead.interest||''),'City/cities: '+(lead.city||''),'Home type: '+(lead.type||''),'Budget: '+(lead.budget||''),'Source: '+(lead.source||'Website')].join('\n')}
+    {name:'interest',value:(lead.interest||'Website registration')+' | Source: '+(lead.source||'Website')}
   ];
+  if(['Detached','Semi-Detached','Townhouse','Condo','Commercial'].indexOf(lead.type)>=0)
+    fields.push({name:'home_type',value:lead.type});
+  if(budgetMap[lead.budget])fields.push({name:'budget',value:budgetMap[lead.budget]});
   try{
     fetch('https://api.hsforms.com/submissions/v3/integration/submit/'+HS_PORTAL+'/'+HS_FORM,{
       method:'POST',headers:{'Content-Type':'application/json'},
