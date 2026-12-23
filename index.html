@@ -2064,7 +2064,8 @@ $('lpDownload').addEventListener('click',function(){
     +'if(!g("b"))return bad("Please select your budget range.");'
     +'document.getElementById("err").style.display="none";'
     +'var msg="Hi Jas, I just registered on your landing page.\\nName: "+g("n")+"\\nEmail: "+g("e")+"\\nPhone: "+g("ph")+"\\nCity: "+g("c")+"\\nHome type: "+g("t")+"\\nBudget: "+g("b")+"\\nProject: '+esc(p.name)+' ('+esc(p.city)+')\\nPlease send me the price list, floor plans and incentives.";'
-    +'window.open("https://wa.me/14164755056?text="+encodeURIComponent(msg),"_blank")});</scr'+'ipt></body></html>';
+    +'window.open("https://wa.me/14164755056?text="+encodeURIComponent(msg),"_blank")});</scr'+'ipt><!--Start of Tawk.to Script--><script type="text/javascript">var Tawk_API=Tawk_API||{},Tawk_LoadStart=new Date();(function(){var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];s1.async=true;s1.src='https://embed.tawk.to/6b2c2745e4c47844211a9743/1kai7iqcd';s1.charset='UTF-8';s1.setAttribute('crossorigin','*');s0.parentNode.insertBefore(s1,s0);})();</script><!--End of Tawk.to Script-->
+</body></html>';
   downloadFile(p.slug+'-landing-'+cfg.mode+'.html',html,'text/html');
   toast('Landing page downloaded — upload it anywhere or use it in ads');
 });
