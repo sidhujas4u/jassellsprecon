@@ -106,11 +106,9 @@
 
 
   // ---- custom lead form: no HubSpot branding (same pattern as BPH site) ----
-  // TODO (Jas): replace with Jas Sidhu Preconstruction Team' OWN HubSpot portal/form IDs.
-  // Until then these are the Builders Property Hub values, so leads land in the
-  // BPH HubSpot form. Create a form in HubSpot, then swap both constants.
-  var HS_PORTAL = "7505274"; // TODO: PD portal id
-  var HS_FORM = ""; // TODO (deploy): paste THIS site's own HubSpot form ID here. Do NOT reuse another brand's form.
+  // Jas Sidhu Preconstruction Team's OWN HubSpot form (created 2026-12-23).
+  var HS_PORTAL = "7505274";
+  var HS_FORM = "923afcba-b1d4-4804-a4db-66cd0094eeb8";
 
   // ---- anti-spam (Jas, 2026-12-22): validation + honeypot + timing trap ----
   // Cloudflare Turnstile: paste the SITE key from Jas's Cloudflare dashboard
@@ -256,7 +254,7 @@
       e.preventDefault();
       var fd = new FormData(form);
       var values = {};
-      ["firstname","email","mobilephone","interest","home_type","budget"].forEach(function (n) {
+      ["firstname","email","mobilephone","city","interest","home_type","budget"].forEach(function (n) {
         values[n] = String(fd.get(n) || "").trim();
       });
       var fields = Object.keys(values).map(function (n) {
@@ -265,7 +263,7 @@
       if (fields.some(function (f) { return !f.value; })) {
         msg.textContent = "Please fill in all fields."; msg.className = "jsp-form-msg err"; return;
       }
-      var city = String(fd.get("city") || "").trim();
+      var city = values.city;
       if (!city) { msg.textContent = "Please fill in all fields."; msg.className = msg.className.replace(" ok","") + " err"; return; }
       // Anti-spam: honeypot + timing trap (silent generic error, no submit).
       if (String(fd.get("company_website") || "").trim() || Date.now() - formRenderedAt < 3000) {
