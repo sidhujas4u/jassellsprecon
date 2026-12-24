@@ -256,7 +256,7 @@ footer{border-top:1px solid var(--line-soft);background:#070708;padding:3.6rem 0
 .stage{cursor:pointer}
 .stage-nav{cursor:pointer}
 #privacyOverlay{z-index:100}
-@media (max-width:680px){.social-rail{left:auto;right:8px;gap:8px}.social-rail a{width:42px;height:42px}.social-rail .wa-float{width:48px;height:48px}.social-rail svg{width:20px;height:20px}.wrap{padding-left:22px;padding-right:64px}.hero-in{padding-left:22px;padding-right:64px}html,body{overflow-x:hidden}.stage{max-width:100%}.stage-info .grow{flex-basis:100%;min-width:0}.thumbs{flex-wrap:nowrap;overflow-x:auto;padding-bottom:.4rem;-webkit-overflow-scrolling:touch}.thumb{flex:0 0 auto}}
+@media (max-width:1024px){.social-rail{left:auto!important;right:8px!important;gap:8px}.social-rail a{width:42px;height:42px}.social-rail .wa-float{width:48px;height:48px}.social-rail svg{width:20px;height:20px}.wrap{padding-left:22px;padding-right:64px}.hero-in{padding-left:22px;padding-right:64px}html,body{overflow-x:hidden}.stage{max-width:100%}.stage-info .grow{flex-basis:100%;min-width:0}.thumbs{flex-wrap:nowrap;overflow-x:auto;padding-bottom:.4rem;-webkit-overflow-scrolling:touch}.thumb{flex:0 0 auto}}
 .overlay{position:fixed;inset:0;z-index:90;background:rgba(5,5,6,.78);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:18px}
 .overlay.open{display:flex}
 .modal{background:var(--panel);border:1px solid var(--line);border-radius:26px;width:100%;max-width:520px;max-height:calc(100svh - 36px);overflow-y:auto;position:relative;animation:rise .35s ease}
@@ -2059,8 +2059,7 @@ $('lpDownload').addEventListener('click',function(){
     +'if(!g("b"))return bad("Please select your budget range.");'
     +'document.getElementById("err").style.display="none";'
     +'var msg="Hi Jas, I just registered on your landing page.\\nName: "+g("n")+"\\nEmail: "+g("e")+"\\nPhone: "+g("ph")+"\\nCity: "+g("c")+"\\nHome type: "+g("t")+"\\nBudget: "+g("b")+"\\nProject: '+esc(p.name)+' ('+esc(p.city)+')\\nPlease send me the price list, floor plans and incentives.";'
-    +'window.open("https://wa.me/14164755056?text="+encodeURIComponent(msg),"_blank")});</scr'+'ipt><!--Start of Tawk.to Script--><script type="text/javascript">var Tawk_API=Tawk_API||{},Tawk_LoadStart=new Date();(function(){var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];s1.async=true;s1.src='https://embed.tawk.to/6b2c2745e4c47844211a9743/1kai7iqcd';s1.charset='UTF-8';s1.setAttribute('crossorigin','*');s0.parentNode.insertBefore(s1,s0);})();</script><!--End of Tawk.to Script-->
-</body></html>';
+    +'window.open("https://wa.me/14164755056?text="+encodeURIComponent(msg),"_blank")});</scr'+'ipt></body></html>';
   downloadFile(p.slug+'-landing-'+cfg.mode+'.html',html,'text/html');
   toast('Landing page downloaded — upload it anywhere or use it in ads');
 });
@@ -2094,5 +2093,6 @@ window.addEventListener('hashchange',routeHash);
 fillLandingProjectSelect();renderDashboard();routeHash();
 
 </script>
+<!--Start of Tawk.to Script--><script type="text/javascript">var Tawk_API=Tawk_API||{},Tawk_LoadStart=new Date();(function(){var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];s1.async=true;s1.src='https://embed.tawk.to/6b2c2745e4c47844211a9743/1kai7iqcd';s1.charset='UTF-8';s1.setAttribute('crossorigin','*');s0.parentNode.insertBefore(s1,s0);})();</script><!--End of Tawk.to Script-->
 </body>
 </html>
