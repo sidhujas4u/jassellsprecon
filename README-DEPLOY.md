@@ -3,7 +3,7 @@
 Deployable static site package (built 2026-12-22). Full step-by-step:
 `jassellsprecon-deploy-steps.md` (sent with this package).
 
-- 155 projects in `projects.json` (Commercial 14, Detached 33, Townhouse 20, Condo 2, Semi-Detached 1)
+- 155 projects in `projects.json` (Townhouse 65, Detached 41, Commercial 34, Condo 9, Semi-Detached 6)
 - Browse minimum-info thumbnails; click a project → lead gate → full reveal after submit
 - Sales centre location is never shown anywhere
 - Lead forms: name / email / mobile / interest / city / home type / budget,
