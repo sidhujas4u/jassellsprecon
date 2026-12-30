@@ -350,3 +350,7 @@ button.type-card { border: 0; padding: 0; font: inherit; cursor: pointer; width:
 .area-chip{flex:0 0 auto;scroll-snap-align:start;border:1px solid var(--gold,#c9a227);border-radius:999px;padding:.45rem 1rem;background:#111;color:#fff}
 @media(max-width:760px){.about-grid{grid-template-columns:1fr}.js-sub{display:none}.brand-photo{width:42px;height:42px}}
 @media(max-width:1024px){.social-float{left:auto!important;right:8px!important}}
+
+/* jas-chat-distinguish-v20261229 */
+.wa-float{left:16px!important;right:auto!important;background:#25D366!important}
+#jas-live-chat-btn{background:#111111!important;color:#f5c542!important;border:2px solid #c9a227!important}
