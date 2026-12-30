@@ -2062,7 +2062,42 @@ $('lpDownload').addEventListener('click',function(){
     +'if(!g("b"))return bad("Please select your budget range.");'
     +'document.getElementById("err").style.display="none";'
     +'var msg="Hi Jas, I just registered on your landing page.\\nName: "+g("n")+"\\nEmail: "+g("e")+"\\nPhone: "+g("ph")+"\\nCity: "+g("c")+"\\nHome type: "+g("t")+"\\nBudget: "+g("b")+"\\nProject: '+esc(p.name)+' ('+esc(p.city)+')\\nPlease send me the price list, floor plans and incentives.";'
-    +'window.open("https://wa.me/14164755056?text="+encodeURIComponent(msg),"_blank")});</scr'+'ipt><!-- jas-chat-distinguish-v20261229: WhatsApp original green bottom-left; Tawk launcher black/gold bottom-right -->
+    +'window.open("https://wa.me/14164755056?text="+encodeURIComponent(msg),"_blank")});</scr'+'ipt></body></html>';
+  downloadFile(p.slug+'-landing-'+cfg.mode+'.html',html,'text/html');
+  toast('Landing page downloaded — upload it anywhere or use it in ads');
+});
+/* ---- Backup export / import ---- */
+$('adminExportAll').addEventListener('click',function(){
+  downloadFile('jas-sidhu-backend-backup.json',JSON.stringify({projects:PROJECTS,leads:LEADS},null,2),'application/json');
+  toast('Backup downloaded — projects + CRM leads');
+});
+$('adminImportFile').addEventListener('change',function(){
+  var f=this.files&&this.files[0];if(!f)return;
+  var r=new FileReader();
+  r.onload=function(){
+    try{
+      var data=JSON.parse(r.result);
+      if(data.projects&&data.projects.length){PROJECTS=data.projects;PROJECTS.forEach(function(pr){pr.img=safeImg(pr.img);sanitizeProject(pr)})}
+      if(data.leads)LEADS=data.leads;
+      refreshCatalogue();renderCRM();
+      toast('Backup imported — '+PROJECTS.length+' projects, '+LEADS.length+' leads');
+    }catch(err){toast('That file could not be imported')}
+  };
+  r.readAsText(f);this.value='';
+});
+/* ---- Deep links: #backend and #landing/<slug>/hidden|revealed ---- */
+function routeHash(){
+  var h=location.hash||'';
+  if(h==='#backend'){history.replaceState(null,'','#top');return} /* Admin via Decap /admin */
+  var m=h.match(/^#landing\/([a-z0-9-]+)\/(hidden|revealed)$/);
+  if(m&&findProject(m[1]))openLanding(m[1],{mode:m[2]});
+}
+window.addEventListener('hashchange',routeHash);
+fillLandingProjectSelect();renderDashboard();routeHash();
+
+</script>
+<!--Start of Tawk.to Script--><script type="text/javascript">var Tawk_API=Tawk_API||{},Tawk_LoadStart=new Date();(function(){var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];s1.async=true;s1.src='https://embed.tawk.to/6b2c2745e4c47844211a9743/1kai7iqcd';s1.charset='UTF-8';s1.setAttribute('crossorigin','*');s0.parentNode.insertBefore(s1,s0);})();</script><!--End of Tawk.to Script-->
+<!-- jas-chat-distinguish-v20261229: WhatsApp original green bottom-left; Tawk launcher black/gold bottom-right -->
 <style id="jas-chat-distinguish-css">
 .wa-float{position:fixed!important;left:16px!important;right:auto!important;bottom:calc(16px + env(safe-area-inset-bottom,0px))!important;top:auto!important;transform:none!important;z-index:9990!important;width:56px!important;height:56px!important;border-radius:50%!important;background:#25D366!important;display:flex!important;align-items:center!important;justify-content:center!important;box-shadow:0 6px 18px rgba(0,0,0,.32)!important;border:1px solid rgba(255,255,255,.35)!important;text-decoration:none!important}
 .wa-float svg{width:30px!important;height:30px!important;fill:#fff!important;display:block!important}
@@ -2119,40 +2154,5 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 })();
 </script>
 <!-- /jas-chat-distinguish-v20261229 -->
-</body></html>';
-  downloadFile(p.slug+'-landing-'+cfg.mode+'.html',html,'text/html');
-  toast('Landing page downloaded — upload it anywhere or use it in ads');
-});
-/* ---- Backup export / import ---- */
-$('adminExportAll').addEventListener('click',function(){
-  downloadFile('jas-sidhu-backend-backup.json',JSON.stringify({projects:PROJECTS,leads:LEADS},null,2),'application/json');
-  toast('Backup downloaded — projects + CRM leads');
-});
-$('adminImportFile').addEventListener('change',function(){
-  var f=this.files&&this.files[0];if(!f)return;
-  var r=new FileReader();
-  r.onload=function(){
-    try{
-      var data=JSON.parse(r.result);
-      if(data.projects&&data.projects.length){PROJECTS=data.projects;PROJECTS.forEach(function(pr){pr.img=safeImg(pr.img);sanitizeProject(pr)})}
-      if(data.leads)LEADS=data.leads;
-      refreshCatalogue();renderCRM();
-      toast('Backup imported — '+PROJECTS.length+' projects, '+LEADS.length+' leads');
-    }catch(err){toast('That file could not be imported')}
-  };
-  r.readAsText(f);this.value='';
-});
-/* ---- Deep links: #backend and #landing/<slug>/hidden|revealed ---- */
-function routeHash(){
-  var h=location.hash||'';
-  if(h==='#backend'){history.replaceState(null,'','#top');return} /* Admin via Decap /admin */
-  var m=h.match(/^#landing\/([a-z0-9-]+)\/(hidden|revealed)$/);
-  if(m&&findProject(m[1]))openLanding(m[1],{mode:m[2]});
-}
-window.addEventListener('hashchange',routeHash);
-fillLandingProjectSelect();renderDashboard();routeHash();
-
-</script>
-<!--Start of Tawk.to Script--><script type="text/javascript">var Tawk_API=Tawk_API||{},Tawk_LoadStart=new Date();(function(){var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];s1.async=true;s1.src='https://embed.tawk.to/6b2c2745e4c47844211a9743/1kai7iqcd';s1.charset='UTF-8';s1.setAttribute('crossorigin','*');s0.parentNode.insertBefore(s1,s0);})();</script><!--End of Tawk.to Script-->
 </body>
 </html>
