@@ -287,7 +287,13 @@ footer{border-top:1px solid var(--line-soft);background:#070708;padding:3.6rem 0
 .unlock-note.show{display:flex}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
-  html{scroll-behavior:auto}.ticker-track{animation:none}
+  html{scroll-behavior:auto}
+  /* Jas 2026-12-30: hero, city ticker and project carousel always animate,
+     even when the phone reports prefers-reduced-motion (Android remove-
+     animations / battery saver made all three look static). */
+  .ticker-track{animation:tick 46s linear infinite!important}
+  .hero-slide{transition:opacity 1.4s ease!important}
+  .hero-slide.on img{animation:kenburns 7s ease forwards!important}
 }
 @media (max-width:1020px){
   .grid{grid-template-columns:repeat(2,1fr)}
@@ -1158,7 +1164,7 @@ function setHero(i){
 }
 function restartHero(){
   clearInterval(heroTimer);
-  if(reducedMotion) return;
+  /* Always auto-advance (Jas 2026-12-30) — not gated on reducedMotion. */
   heroTimer=setInterval(function(){setHero(state.hero+1)},6000);
 }
 (function(){
@@ -1316,12 +1322,13 @@ function restartProgress(){
   var bar=$('stageProgress');
   if(progressAnim)progressAnim.cancel();
   bar.style.width='0';
-  if(reducedMotion||state.view!=='slideshow')return;
+  if(state.view!=='slideshow')return;
   progressAnim=bar.animate([{width:'0%'},{width:'100%'}],{duration:6500,easing:'linear',fill:'forwards'});
 }
 function startAutoplay(){
   stopAutoplay();
-  if(reducedMotion||state.view!=='slideshow')return;
+  /* Always auto-advance projects (Jas 2026-12-30) — not gated on reducedMotion. */
+  if(state.view!=='slideshow')return;
   restartProgress();
   autoTimer=setInterval(function(){goSlide(state.slide+1)},6500);
 }
