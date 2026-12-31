@@ -702,7 +702,7 @@
           highlights + amenities + galleryHtml + plansHtml +
           '<div class="detail-cta">' +
             '<a class="btn btn-gold" href="tel:+14164755056">Call 416-475-5056</a>' +
-            '<a class="btn btn-outline" href="mailto:jas.sidhu@century21.ca?subject=' + encodeURIComponent("Enquiry: " + p.name) + '">Email about this project</a>' +
+            '<a class="btn btn-outline" href="mailto:jassidhu.preconteam@gmail.com?subject=' + encodeURIComponent("Enquiry: " + p.name) + '">Email about this project</a>' +
           "</div>" +
         "</div>" +
       "</article>";
