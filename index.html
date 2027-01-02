@@ -2119,31 +2119,7 @@ $('lpDownload').addEventListener('click',function(){
     +'if(!g("b"))return bad("Please select your budget range.");'
     +'document.getElementById("err").style.display="none";'
     +'var msg="Hi Jas, I just registered on your landing page.\\nName: "+g("n")+"\\nEmail: "+g("e")+"\\nPhone: "+g("ph")+"\\nCity: "+g("c")+"\\nHome type: "+g("t")+"\\nBudget: "+g("b")+"\\nProject: '+esc(p.name)+' ('+esc(p.city)+')\\nPlease send me the price list, floor plans and incentives.";'
-    +'window.open("https://wa.me/14164755056?text="+encodeURIComponent(msg),"_blank")});</scr'+'ipt>
-<script>
-/* jas-quick-links-v20270101: footer Quick Links counts from PROJECTS —
-   same data as the city filter dropdown/type chips, auto-updating together. */
-(function(){
-  var CITY_PAGES={Brampton:"preconstruction-brampton.html",Mississauga:"preconstruction-mississauga.html",Courtice:"preconstruction-courtice.html",Guelph:"preconstruction-guelph.html",Kitchener:"preconstruction-kitchener.html",Oakville:"preconstruction-oakville.html",Caledon:"preconstruction-caledon.html",Newcastle:"preconstruction-newcastle.html",Vaughan:"preconstruction-vaughan.html",Waterloo:"preconstruction-waterloo.html",Whitby:"preconstruction-whitby.html",Hamilton:"preconstruction-hamilton.html"};
-  var cityCounts={},typeCounts={};
-  PROJECTS.forEach(function(p){cityCounts[p.city]=(cityCounts[p.city]||0)+1;typeCounts[p.type]=(typeCounts[p.type]||0)+1;});
-  var cities=Object.keys(cityCounts).filter(function(c){return cityCounts[c]>=2||c==="Barrie";})
-    .sort(function(a,b){return cityCounts[b]-cityCounts[a]||a.localeCompare(b);});
-  var types=Object.keys(typeCounts).sort(function(a,b){return typeCounts[b]-typeCounts[a];});
-  var links=['<a href="projects.html">All projects ('+PROJECTS.length+')</a>'];
-  cities.forEach(function(c){links.push('<a href="'+(CITY_PAGES[c]||("projects.html?city="+encodeURIComponent(c)))+'">Preconstruction in '+esc(c)+' ('+cityCounts[c]+')</a>');});
-  types.forEach(function(t){links.push('<a href="projects.html?type='+encodeURIComponent(t)+'">'+esc(t)+' projects ('+typeCounts[t]+')</a>');});
-  document.querySelectorAll('footer h4').forEach(function(el){
-    if(el.textContent.trim()==='Projects by City'){
-      el.textContent='Quick Links — Projects by City ('+PROJECTS.length+')';
-      var sib=el.nextElementSibling;
-      while(sib&&sib.tagName==='A'){var nxt=sib.nextElementSibling;sib.remove();sib=nxt;}
-      el.insertAdjacentHTML('afterend','<span class="quick-links-list">'+links.join('')+'</span>');
-    }
-  });
-})();
-</script>
-</body></html>';
+    +'window.open("https://wa.me/14164755056?text="+encodeURIComponent(msg),"_blank")});</scr'+'ipt></body></html>';
   downloadFile(p.slug+'-landing-'+cfg.mode+'.html',html,'text/html');
   toast('Landing page downloaded — upload it anywhere or use it in ads');
 });
@@ -2177,6 +2153,30 @@ window.addEventListener('hashchange',routeHash);
 fillLandingProjectSelect();renderDashboard();routeHash();
 
 </script>
+<script>
+/* jas-quick-links-v20270101: footer Quick Links counts from PROJECTS —
+   same data as the city filter dropdown/type chips, auto-updating together. */
+(function(){
+  var CITY_PAGES={Brampton:"preconstruction-brampton.html",Mississauga:"preconstruction-mississauga.html",Courtice:"preconstruction-courtice.html",Guelph:"preconstruction-guelph.html",Kitchener:"preconstruction-kitchener.html",Oakville:"preconstruction-oakville.html",Caledon:"preconstruction-caledon.html",Newcastle:"preconstruction-newcastle.html",Vaughan:"preconstruction-vaughan.html",Waterloo:"preconstruction-waterloo.html",Whitby:"preconstruction-whitby.html",Hamilton:"preconstruction-hamilton.html"};
+  var cityCounts={},typeCounts={};
+  PROJECTS.forEach(function(p){cityCounts[p.city]=(cityCounts[p.city]||0)+1;typeCounts[p.type]=(typeCounts[p.type]||0)+1;});
+  var cities=Object.keys(cityCounts).filter(function(c){return cityCounts[c]>=2||c==="Barrie";})
+    .sort(function(a,b){return cityCounts[b]-cityCounts[a]||a.localeCompare(b);});
+  var types=Object.keys(typeCounts).sort(function(a,b){return typeCounts[b]-typeCounts[a];});
+  var links=['<a href="projects.html">All projects ('+PROJECTS.length+')</a>'];
+  cities.forEach(function(c){links.push('<a href="'+(CITY_PAGES[c]||("projects.html?city="+encodeURIComponent(c)))+'">Preconstruction in '+esc(c)+' ('+cityCounts[c]+')</a>');});
+  types.forEach(function(t){links.push('<a href="projects.html?type='+encodeURIComponent(t)+'">'+esc(t)+' projects ('+typeCounts[t]+')</a>');});
+  document.querySelectorAll('footer h4').forEach(function(el){
+    if(el.textContent.trim()==='Projects by City'){
+      el.textContent='Quick Links — Projects by City ('+PROJECTS.length+')';
+      var sib=el.nextElementSibling;
+      while(sib&&sib.tagName==='A'){var nxt=sib.nextElementSibling;sib.remove();sib=nxt;}
+      el.insertAdjacentHTML('afterend','<span class="quick-links-list">'+links.join('')+'</span>');
+    }
+  });
+})();
+</script>
+
 <!--Start of Tawk.to Script--><script type="text/javascript">var Tawk_API=Tawk_API||{},Tawk_LoadStart=new Date();(function(){var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];s1.async=true;s1.src='https://embed.tawk.to/6b2c2745e4c47844211a9743/1kai7iqcd';s1.charset='UTF-8';s1.setAttribute('crossorigin','*');s0.parentNode.insertBefore(s1,s0);})();</script><!--End of Tawk.to Script-->
 <!-- jas-chat-distinguish-v20261229: WhatsApp original green bottom-left; Tawk launcher black/gold bottom-right -->
 <style id="jas-chat-distinguish-css">
