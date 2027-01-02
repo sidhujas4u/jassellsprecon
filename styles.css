@@ -359,3 +359,11 @@ button.type-card { border: 0; padding: 0; font: inherit; cursor: pointer; width:
 .quick-links-list{display:grid;grid-template-columns:1fr 1fr;gap:.15rem .9rem}
 .quick-links-list a{display:block}
 @media (max-width:640px){.quick-links-list{grid-template-columns:1fr 1fr}}
+
+/* jas-cta-v20270102: benefit CTA, trust, WhatsApp co-CTA, sticky mobile submit */
+.jas-cta-sub{margin:.6rem 0 0;font-size:.92rem;font-weight:600}
+.jas-cta-trust{margin:.35rem 0 0;font-size:.85rem;opacity:.85}
+.jas-cta-wa{margin:.8rem 0 0;text-align:center}
+.jas-wa-cta{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:.7rem 1.1rem;border-radius:999px;background:#25D366;color:#fff!important;font-weight:700;text-decoration:none}
+.jsp-form button[type="submit"],.jsp-lead-form button[type="submit"]{width:100%;min-height:54px;font-size:1.02rem}
+@media(max-width:720px){.jsp-form button[type="submit"]{position:sticky;bottom:0;z-index:5;box-shadow:0 -4px 16px rgba(0,0,0,.25)} .gate-box{max-height:94dvh}}
