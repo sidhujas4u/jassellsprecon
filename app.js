@@ -581,18 +581,30 @@
   }
 
   function rebuildCityOptions(projects) {
-    var citySel = document.getElementById("city-filter");
-    if (!citySel) return;
-    var seen = {};
-    var cities = [];
+    // Quick Links + filter counts (Jas, 2027-01-01): city/type dropdowns and
+    // footer Quick Links show the SAME counts, all computed live from
+    // projects.json so adding/removing a project updates both together.
+    var cityCounts = {}, typeCounts = {};
     projects.forEach(function (p) {
-      if (p.city && !seen[p.city]) { seen[p.city] = true; cities.push(p.city); }
+      if (p.city) cityCounts[p.city] = (cityCounts[p.city] || 0) + 1;
+      if (p.type) typeCounts[p.type] = (typeCounts[p.type] || 0) + 1;
     });
-    cities.sort();
-    var current = citySel.value;
-    citySel.innerHTML = '<option value="">All cities</option>' +
-      cities.map(function (c) { return '<option value="' + esc(c) + '">' + esc(c) + "</option>"; }).join("");
-    if (current && seen[current]) citySel.value = current;
+    var citySel = document.getElementById("city-filter");
+    if (citySel) {
+      var cities = Object.keys(cityCounts).sort();
+      var current = citySel.value;
+      citySel.innerHTML = '<option value="">All cities (' + projects.length + ')</option>' +
+        cities.map(function (c) { return '<option value="' + esc(c) + '">' + esc(c) + " (" + cityCounts[c] + ")</option>"; }).join("");
+      if (current && cityCounts[current]) citySel.value = current;
+    }
+    var typeSel = document.getElementById("type-filter");
+    if (typeSel) {
+      var types = Object.keys(typeCounts).sort();
+      var curType = typeSel.value;
+      typeSel.innerHTML = '<option value="">All types (' + projects.length + ')</option>' +
+        types.map(function (t) { return '<option value="' + esc(t) + '">' + esc(t) + " (" + typeCounts[t] + ")</option>"; }).join("");
+      if (curType && typeCounts[curType]) typeSel.value = curType;
+    }
   }
 
   function initFilter(grid) {
@@ -612,7 +624,12 @@
       countEl.textContent = shown + (shown === 1 ? " project" : " projects") + " shown";
       noResults.hidden = shown !== 0;
     }
-    // Honour ?type=townhouse etc. links from the homepage type cards.
+    // Honour ?city=Toronto / ?type=townhouse links (footer Quick Links).
+    var cParam = params.get("city");
+    if (cParam) {
+      var cmatch = Array.prototype.find.call(citySel.options, function (o) { return o.value.toLowerCase() === cParam.toLowerCase(); });
+      if (cmatch) citySel.value = cmatch.value;
+    }
     var t = params.get("type");
     if (t) {
       var match = Array.prototype.find.call(typeSel.options, function (o) { return o.value.toLowerCase() === t.toLowerCase(); });
@@ -835,4 +852,74 @@
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();
+})();
+
+/* jas-quick-links-v20270101: footer Quick Links with live project counts
+   (Jas, 2027-01-01). Counts + major-city list are computed from
+   projects.json at load — the same data behind the city/type filter
+   dropdowns — so adding/removing a project on any of the 4 sites updates
+   Quick Links and dropdown counts together, no manual recount. Cities with
+   a dedicated city page link there; other major cities link to the
+   filtered browse page. Brand label/heading are per-site. */
+(function () {
+  "use strict";
+  var CITY_PAGES = { "Brampton": "preconstruction-brampton.html", "Mississauga": "preconstruction-mississauga.html", "Courtice": "preconstruction-courtice.html", "Guelph": "preconstruction-guelph.html", "Kitchener": "preconstruction-kitchener.html", "Oakville": "preconstruction-oakville.html", "Caledon": "preconstruction-caledon.html", "Newcastle": "preconstruction-newcastle.html", "Vaughan": "preconstruction-vaughan.html", "Waterloo": "preconstruction-waterloo.html", "Whitby": "preconstruction-whitby.html", "Hamilton": "preconstruction-hamilton.html" };
+  var LABEL = "Preconstruction in ", HEADING = "Quick Links — Projects by City";
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+    return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  fetch("projects.json").then(function (r) { return r.json(); }).then(function (data) {
+    var projects = Array.isArray(data) ? data : (data.projects || []);
+    if (!projects.length) return;
+    var cityCounts = {}, typeCounts = {};
+    projects.forEach(function (p) {
+      if (p.city) cityCounts[p.city] = (cityCounts[p.city] || 0) + 1;
+      if (p.type) typeCounts[p.type] = (typeCounts[p.type] || 0) + 1;
+    });
+    // Major cities: every city with 2+ projects, plus Barrie; busiest first.
+    var cities = Object.keys(cityCounts).filter(function (c) {
+      return cityCounts[c] >= 2 || c === "Barrie";
+    }).sort(function (a, b) { return cityCounts[b] - cityCounts[a] || a.localeCompare(b); });
+    var types = Object.keys(typeCounts).sort(function (a, b) { return typeCounts[b] - typeCounts[a]; });
+    var links = ['<a href="projects.html">All projects (' + projects.length + ')</a>'];
+    cities.forEach(function (c) {
+      var href = CITY_PAGES[c] || ("projects.html?city=" + encodeURIComponent(c));
+      links.push('<a href="' + href + '">' + esc(LABEL + c) + " (" + cityCounts[c] + ")</a>");
+    });
+    types.forEach(function (t) {
+      links.push('<a href="projects.html?type=' + encodeURIComponent(t) + '">' + esc(t) + " projects (" + typeCounts[t] + ")</a>");
+    });
+    var html = '<span class="quick-links-list">' + links.join("") + "</span>";
+    var heading = HEADING + " (" + projects.length + ")";
+    // Replace the existing Projects-by-City / City-deals footer block if present.
+    var done = false;
+    document.querySelectorAll("footer p, footer h4").forEach(function (el) {
+      if (done) return;
+      var txt = el.textContent.trim();
+      if (txt === "Projects by City" || txt === "City deals" || el.classList.contains("footer-cities")) {
+        if (el.tagName === "H4") {
+          el.textContent = heading;
+          var sib = el.nextElementSibling;
+          while (sib && sib.tagName === "A") { var nxt = sib.nextElementSibling; sib.remove(); sib = nxt; }
+          el.insertAdjacentHTML("afterend", html);
+        } else if (el.classList.contains("footer-cities")) {
+          el.innerHTML = "<strong>" + esc(heading) + "</strong>" + html;
+        } else {
+          el.innerHTML = "<strong>" + esc(heading) + "</strong>";
+          var next = el.nextElementSibling;
+          if (next && next.querySelector('a[href*="preconstruction-"]')) next.innerHTML = html;
+          else el.insertAdjacentHTML("afterend", "<p>" + html + "</p>");
+        }
+        done = true;
+      }
+    });
+    if (!done) {
+      var grid = document.querySelector("footer .footer-inner, footer .foot-grid, footer .wrap, footer");
+      if (grid) {
+        var div = document.createElement("div");
+        div.className = "quick-links";
+        div.innerHTML = "<p><strong>" + esc(heading) + "</strong></p><p>" + html + "</p>";
+        grid.appendChild(div);
+      }
+    }
+  }).catch(function () {});
 })();
