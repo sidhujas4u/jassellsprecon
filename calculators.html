@@ -68,10 +68,10 @@ input,select,textarea{width:100%;margin-top:6px;padding:12px;border-radius:8px;b
 <label style="margin-top:14px">Your question<textarea name="question" rows="3" placeholder="Ask anything about pricing, deposits, closing costs, incentives..."></textarea></label>
 <label aria-hidden="true" style="position:absolute;left:-9999px">Leave empty<input name="company_website" tabindex="-1" autocomplete="off"></label>
 <div class="turnstile-slot" style="margin:12px 0"></div>
-<button type="submit">Submit enquiry &amp; unlock breakdown</button>
-<p class="msg" id="gate-msg"></p>
+<button type="submit">Unlock Full Breakdown →</button>
+<p style="margin:.6rem 0 0;font-weight:600">Free — plus closing-cost checklist. Usually within the hour, 9am–9pm.</p><p style="margin:.35rem 0 0;font-size:.88rem;opacity:.85">No spam, no obligation — your details are never sold.</p><p class="msg" id="gate-msg"></p>
 </form>
-<a class="wa" href="https://wa.me/14164755056" target="_blank" rel="noopener">Chat on WhatsApp 416-475-5056</a>
+<a class="wa jas-wa-cta" href="https://wa.me/14164755056?text=Hi%2C%20please%20send%20me%20my%20calculator%20breakdown%20and%20closing-cost%20checklist." target="_blank" rel="noopener">Chat on WhatsApp 416-475-5056</a>
 </section>
 
 <p class="note"><strong>Disclaimer:</strong> These calculators provide rough estimates only for general information. They are not a mortgage approval, quote, tax advice, or guarantee. Rates, taxes, CMHC premiums, rebates and eligibility change and depend on your full situation. Please consult a licensed mortgage professional, lawyer and accountant before making decisions. Jas Sidhu guides and coordinates your purchase and is not a mortgage professional.</p>
@@ -133,11 +133,11 @@ $("gate-form").addEventListener("submit",function(e){e.preventDefault();
  function val(n){return String(fd.get(n)||"").trim()}
  var name=val("firstname"),email=val("email"),phone=val("mobilephone"),city=val("city"),q=val("question");
  function fail(t){msg.textContent=t;msg.className="msg err"}
- if(name.length<2)return fail("Please enter your real first name.");
- if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)||/(mailinator|tempmail|yopmail|guerrillamail|10minutemail)/i.test(email))return fail("Please enter a valid email address.");
+ if(name.length<2)return fail("Check your first name — just your first name is fine.");
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)||/(mailinator|tempmail|yopmail|guerrillamail|10minutemail)/i.test(email))return fail("Check the email address — it needs to be an inbox you use.");
  var d=phone.replace(/\D/g,"");if(d.length===11&&d[0]==="1")d=d.slice(1);
- if(d.length!==10||!/^[2-9]/.test(d))return fail("Please enter a valid 10-digit mobile number.");
- if(city.length<2)return fail("Please type your city.");
+ if(d.length!==10||!/^[2-9]/.test(d))return fail("Check the phone number — 10 digits, e.g. 416-555-0123.");
+ if(city.length<2)return fail("Add your city.");
  if(val("company_website")||Date.now()-renderedAt<3000)return fail("Please check your details and try again.");
  if(!val("cf-turnstile-response"))return fail("Please complete the security check and try again.");
  var btn=e.target.querySelector("button");btn.disabled=true;btn.textContent="Submitting...";
@@ -151,10 +151,10 @@ $("gate-form").addEventListener("submit",function(e){e.preventDefault();
  fetch("https://api.hsforms.com/submissions/v3/integration/submit/"+HS_PORTAL+"/"+HS_FORM,
   {method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)})
  .then(function(r){if(!r.ok)throw new Error();try{localStorage.setItem(GATE_KEY,"1")}catch(x){}
-  msg.textContent="Thanks! Your enquiry is submitted and your breakdown is unlocked above.";msg.className="msg ok";
+  msg.innerHTML="Thanks! Your breakdown is unlocked above. Faster on WhatsApp? <a class=\"jas-wa-cta\" target=\"_blank\" rel=\"noopener\" href=\"https://wa.me/14164755056\">Tap here</a>";msg.className="msg ok";
   document.querySelectorAll(".locked").forEach(function(el){el.classList.remove("locked")});
   document.querySelectorAll(".result p").forEach(function(el){if(/unlock/i.test(el.textContent))el.remove()});})
- .catch(function(){btn.disabled=false;btn.textContent="Submit enquiry & unlock breakdown";
+ .catch(function(){btn.disabled=false;btn.textContent="Unlock Full Breakdown →";
   fail("Something went wrong. Please call or WhatsApp 416-475-5056.")});
 });
 </script>
@@ -338,4 +338,4 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   else init();
 })();
 </script>
-</body></html>
+<style>/* jas-cta-v20270102 */ @media(max-width:720px){#gate-form button[type="submit"]{position:sticky;bottom:0;width:100%;min-height:54px;z-index:5}} .jas-wa-cta{font-weight:700}</style><script>document.addEventListener("click",function(e){var a=e.target&&e.target.closest?e.target.closest(".jas-wa-cta"):null;if(!a)return;try{var b=JSON.stringify({event:"whatsapp_click",form:"calculator",page:location.pathname,project:"-"});if(navigator.sendBeacon)navigator.sendBeacon("https://www.jassells.ca/api/funnel",new Blob([b],{type:"text/plain"}));}catch(x){}},true);</script></body></html>
