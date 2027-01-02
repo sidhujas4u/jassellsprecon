@@ -171,11 +171,11 @@
     return true;
   }
   function validateLead(name, email, phone, city) {
-    if (!validName(name)) return "Please enter your real first name.";
-    if (!validEmail(email)) return "Please enter a valid email address (no temporary emails).";
-    if (!validPhone(phone)) return "Please enter a valid 10-digit mobile number.";
+    if (!validName(name)) return "Check your first name — just your first name is fine.";
+    if (!validEmail(email)) return "Check the email address — it needs to be an inbox you use.";
+    if (!validPhone(phone)) return "Check the phone number — 10 digits, e.g. 416-555-0123.";
     if (String(city || "").trim().replace(/[^A-Za-zÀ-ÖØ-öø-ÿ]/g, "").length < 2)
-      return "Please type your city (or multiple cities).";
+      return "Add your city — or a few cities you are looking in.";
     return "";
   }
   // ANTISPAM-VALIDATION-END
@@ -214,8 +214,8 @@
   function leadFormHtml() {
     return '<form class="jsp-form" novalidate>' +
       '<label>First name *<input name="firstname" type="text" required autocomplete="given-name"></label>' +
-      '<label>Email *<input name="email" type="email" required autocomplete="email"></label>' +
-      '<label>Mobile phone number *<input name="mobilephone" type="tel" required autocomplete="tel"></label>' +
+      '<label>Email *<input name="email" type="email" inputmode="email" required autocomplete="email"></label>' +
+      '<label>Mobile phone number *<input name="mobilephone" type="tel" inputmode="tel" required autocomplete="tel"></label>' +
       '<label>Interest *<select name="interest" required>' +
       '<option value="">Please Select</option>' +
       '<option>Townhome Pricing and Floorplans</option>' +
@@ -229,7 +229,10 @@
       '<label aria-hidden="true" style="position:absolute;left:-9999px;top:-9999px;height:0;overflow:hidden">' +
       'Leave this field empty<input name="company_website" type="text" tabindex="-1" autocomplete="off"></label>' +
       '<div class="turnstile-slot"></div>' +
-      '<button type="submit">Submit</button>' +
+      '<button type="submit" class="jas-cta-submit">Get VIP Price List →</button>' +
+      '<p class="jas-cta-sub">First access pricing & floor plans, sent by Jas Sidhu\'s team.</p>' +
+      '<p class="jas-cta-trust">No spam, no obligation. Your details stay with Jas Sidhu Preconstruction Team — never sold. Unsubscribe anytime.</p>' +
+      '<p class="jas-cta-wa"><a class="jas-wa-cta" target="_blank" rel="noopener" href="https://wa.me/14164755056?text=' + encodeURIComponent("Hi, please send me the VIP price list and floor plans for the project I was viewing on jassellsprecon.ca.") + '">Prefer WhatsApp? Tap to get this price list</a></p>' +
       '<p class="jsp-form-msg" role="status"></p></form>';
   }
 
@@ -271,10 +274,10 @@
         return { objectTypeId: "0-1", name: n, value: values[n] };
       });
       if (fields.some(function (f) { return !f.value; })) {
-        msg.textContent = "Please fill in all fields."; msg.className = "jsp-form-msg err"; return;
+        msg.textContent = "Almost there — fill the highlighted fields and tap again."; form.querySelectorAll("[required]").forEach(function(el){ if(!String(el.value||"").trim()){ el.setAttribute("aria-invalid","true"); el.style.outline="2px solid #ff8a8a"; } else { el.removeAttribute("aria-invalid"); el.style.outline=""; } }); msg.className = "jsp-form-msg err"; return;
       }
       var city = values.city;
-      if (!city) { msg.textContent = "Please fill in all fields."; msg.className = msg.className.replace(" ok","") + " err"; return; }
+      if (!city) { msg.textContent = "Almost there — fill the highlighted fields and tap again."; form.querySelectorAll("[required]").forEach(function(el){ if(!String(el.value||"").trim()){ el.setAttribute("aria-invalid","true"); el.style.outline="2px solid #ff8a8a"; } else { el.removeAttribute("aria-invalid"); el.style.outline=""; } }); msg.className = msg.className.replace(" ok","") + " err"; return; }
       // Anti-spam: honeypot + timing trap (silent generic error, no submit).
       if (String(fd.get("company_website") || "").trim() || Date.now() - formRenderedAt < 3000) {
         msg.textContent = "Please check your details and try again.";
@@ -314,10 +317,10 @@
       }).then(function (r) {
         if (!r.ok) throw new Error("submit failed");
         setLead();
-        box.innerHTML = '<p class="jsp-form-msg ok">Thanks for submitting the form.</p>';
+        box.innerHTML = '<p class="jsp-form-msg ok">Thanks — your price list is on its way, usually within the hour 9am–9pm.</p><p class="jas-cta-wa"><a class="jas-wa-cta" target="_blank" rel="noopener" href="https://wa.me/14164755056?text=' + encodeURIComponent("Hi, please send me the VIP price list and floor plans for the project I was viewing on jassellsprecon.ca.") + '">Faster on WhatsApp? Tap here</a></p>';
         if (onSuccess) onSuccess();
       }).catch(function () {
-        btn.disabled = false; btn.textContent = "Submit";
+        btn.disabled = false; btn.textContent = "Get VIP Price List →";
         msg.textContent = "Something went wrong. Please call us at 416-475-5056.";
         msg.className = "jsp-form-msg err";
       });
@@ -830,6 +833,12 @@
       if (slug) window.sessionStorage.setItem("jas_funnel_slug", slug);
     } catch (err) {}
   }, true);
+  document.addEventListener("click", function (e) {
+    var a = e.target && e.target.closest ? e.target.closest(".jas-wa-cta") : null;
+    if (!a) return;
+    var f = a.closest ? a.closest("form") : null;
+    send("whatsapp_click", f ? ctxOf(f) : { form: "gate" });
+  }, true);
   // submitted: only when HubSpot accepts (fetch to submissions API returns OK)
   var origFetch = window.fetch;
   if (origFetch) {
@@ -923,3 +932,5 @@
     }
   }).catch(function () {});
 })();
+
+/* jas-cta-v20270102 */
