@@ -438,7 +438,7 @@ body.pre-gate .card:hover .card-img img{transform:scale(1.1)}
   .stat-grid{grid-template-columns:1fr 1fr}
 }
 
-</style>
+</style><style>.quick-links-list{display:grid;grid-template-columns:1fr 1fr;gap:.15rem .9rem}.quick-links-list a{display:block}</style>
 </head>
 <body class="pre-gate">
 
@@ -1204,11 +1204,12 @@ function filtered(){
 function initFilters(){
   var cities=['All'];PROJECTS.forEach(function(p){if(cities.indexOf(p.city)<0)cities.push(p.city)});
   cities=cities.slice(0,1).concat(cities.slice(1).sort());
-  $('citySelect').innerHTML=cities.map(function(c){return '<option value="'+esc(c)+'">'+(c==='All'?'All Cities':esc(c))+'</option>'}).join('');
+  $('citySelect').innerHTML=cities.map(function(c){var n=c==='All'?PROJECTS.length:PROJECTS.filter(function(p){return p.city===c}).length;return '<option value="'+esc(c)+'">'+(c==='All'?'All Cities':esc(c))+' ('+n+')</option>'}).join('');
   var types=['All'];PROJECTS.forEach(function(p){if(types.indexOf(p.type)<0)types.push(p.type)});
   var typeLabels={'All':'All Homes','Townhouse':'Townhomes','Detached':'Detached','Condo':'Condos','Commercial':'Commercial','Semi-Detached':'Semi-Detached'};
   $('typeChips').innerHTML=types.map(function(t){
-    return '<button class="chip'+(t==='All'?' on':'')+'" data-type="'+esc(t)+'" aria-pressed="'+(t==='All')+'">'+esc(typeLabels[t]||t)+'</button>';
+    var n=t==='All'?PROJECTS.length:PROJECTS.filter(function(p){return p.type===t}).length;
+    return '<button class="chip'+(t==='All'?' on':'')+'" data-type="'+esc(t)+'" aria-pressed="'+(t==='All')+'">'+esc(typeLabels[t]||t)+' ('+n+')</button>';
   }).join('');
   Array.prototype.forEach.call($('typeChips').children,function(chip){
     chip.addEventListener('click',function(){
@@ -2118,7 +2119,31 @@ $('lpDownload').addEventListener('click',function(){
     +'if(!g("b"))return bad("Please select your budget range.");'
     +'document.getElementById("err").style.display="none";'
     +'var msg="Hi Jas, I just registered on your landing page.\\nName: "+g("n")+"\\nEmail: "+g("e")+"\\nPhone: "+g("ph")+"\\nCity: "+g("c")+"\\nHome type: "+g("t")+"\\nBudget: "+g("b")+"\\nProject: '+esc(p.name)+' ('+esc(p.city)+')\\nPlease send me the price list, floor plans and incentives.";'
-    +'window.open("https://wa.me/14164755056?text="+encodeURIComponent(msg),"_blank")});</scr'+'ipt></body></html>';
+    +'window.open("https://wa.me/14164755056?text="+encodeURIComponent(msg),"_blank")});</scr'+'ipt>
+<script>
+/* jas-quick-links-v20270101: footer Quick Links counts from PROJECTS —
+   same data as the city filter dropdown/type chips, auto-updating together. */
+(function(){
+  var CITY_PAGES={Brampton:"preconstruction-brampton.html",Mississauga:"preconstruction-mississauga.html",Courtice:"preconstruction-courtice.html",Guelph:"preconstruction-guelph.html",Kitchener:"preconstruction-kitchener.html",Oakville:"preconstruction-oakville.html",Caledon:"preconstruction-caledon.html",Newcastle:"preconstruction-newcastle.html",Vaughan:"preconstruction-vaughan.html",Waterloo:"preconstruction-waterloo.html",Whitby:"preconstruction-whitby.html",Hamilton:"preconstruction-hamilton.html"};
+  var cityCounts={},typeCounts={};
+  PROJECTS.forEach(function(p){cityCounts[p.city]=(cityCounts[p.city]||0)+1;typeCounts[p.type]=(typeCounts[p.type]||0)+1;});
+  var cities=Object.keys(cityCounts).filter(function(c){return cityCounts[c]>=2||c==="Barrie";})
+    .sort(function(a,b){return cityCounts[b]-cityCounts[a]||a.localeCompare(b);});
+  var types=Object.keys(typeCounts).sort(function(a,b){return typeCounts[b]-typeCounts[a];});
+  var links=['<a href="projects.html">All projects ('+PROJECTS.length+')</a>'];
+  cities.forEach(function(c){links.push('<a href="'+(CITY_PAGES[c]||("projects.html?city="+encodeURIComponent(c)))+'">Preconstruction in '+esc(c)+' ('+cityCounts[c]+')</a>');});
+  types.forEach(function(t){links.push('<a href="projects.html?type='+encodeURIComponent(t)+'">'+esc(t)+' projects ('+typeCounts[t]+')</a>');});
+  document.querySelectorAll('footer h4').forEach(function(el){
+    if(el.textContent.trim()==='Projects by City'){
+      el.textContent='Quick Links — Projects by City ('+PROJECTS.length+')';
+      var sib=el.nextElementSibling;
+      while(sib&&sib.tagName==='A'){var nxt=sib.nextElementSibling;sib.remove();sib=nxt;}
+      el.insertAdjacentHTML('afterend','<span class="quick-links-list">'+links.join('')+'</span>');
+    }
+  });
+})();
+</script>
+</body></html>';
   downloadFile(p.slug+'-landing-'+cfg.mode+'.html',html,'text/html');
   toast('Landing page downloaded — upload it anywhere or use it in ads');
 });
